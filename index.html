@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B600%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<title>Stitch Design</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+      :root {
+        --primary-color: #13a4ec;
+        --secondary-color: #1c2327;
+        --border-color: #283339;
+        --text-color: #ffffff;
+        --text-muted-color: #9db0b9;
+      }
+      body {
+        font-family: Inter, "Noto Sans", sans-serif;
+        background-color: #111618;
+        color: var(--text-color);
+      }
+      .form-input {
+        background-color: var(--secondary-color);
+        border-color: var(--border-color);
+      }
+      .form-input:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 1px var(--primary-color);
+        outline: none;
+      }
+    </style>
+</head>
+<body class="bg-[#111618]">
+<div class="flex min-h-screen flex-col">
+<header class="sticky top-0 z-20 flex items-center justify-between whitespace-nowrap border-b border-solid border-[var(--border-color)] bg-[#111618]/80 px-10 py-3 backdrop-blur-sm">
+<div class="flex items-center gap-4">
+<div class="size-6 text-[var(--primary-color)]">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h1 class="text-xl font-bold tracking-[-0.015em] text-[var(--text-color)]">AnimCanvas</h1>
+</div>
+<nav class="flex items-center gap-6">
+<a class="text-sm font-medium text-[var(--text-muted-color)] transition-colors hover:text-[var(--text-color)]" href="#">Home</a>
+<a class="text-sm font-medium text-[var(--text-muted-color)] transition-colors hover:text-[var(--text-color)]" href="#">Library</a>
+<a class="text-sm font-medium text-[var(--text-muted-color)] transition-colors hover:text-[var(--text-color)]" href="#">Documentation</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="flex h-10 min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-md bg-[var(--primary-color)] px-4 text-sm font-bold text-white transition-opacity hover:opacity-90">
+<span class="material-symbols-outlined">add</span>
+<span class="truncate">New</span>
+</button>
+<div class="size-10 rounded-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBI3EIYGBx41IdqCvSgxYUqOoP14TB9AaIwjrt-GI-tiTtshF7vY0wkGlwKr9GwQKjKneXpNiQUDwxuvap4Y6DUsy-5uGWmc7WlgE8P_TYQBiYuOjSLSmUmbxL5bLlRChzM-RNOd7sb1TAy0rqVDJA-ejv2FAIHIdGCTE5Z7nxjQshmImW2dB8T597wZWljePSejwL7FkxdOjHbr9HTMSifEpx32fut7OlAhEetti0Cdpu6S5SAqbbc05Cwk9OSXjRpMUoXLb9W170");'></div>
+</div>
+</header>
+<main class="grid flex-1 grid-cols-1 gap-8 p-10 lg:grid-cols-3">
+<div class="flex flex-col gap-6 lg:col-span-2">
+<div class="flex items-center justify-between">
+<h2 class="text-3xl font-bold tracking-tight">Create New Animation</h2>
+</div>
+<div class="grid gap-6">
+<div class="space-y-2">
+<label class="text-sm font-medium leading-none" for="animation-name">Animation Name</label>
+<input class="form-input flex h-10 w-full rounded-md border px-3 py-2 text-sm placeholder:text-[var(--text-muted-color)]" id="animation-name" placeholder="e.g., Bouncing Ball"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium leading-none" for="code-editor">Code Editor</label>
+<div class="h-96 rounded-md border border-[var(--border-color)] bg-[var(--secondary-color)] p-1">
+<textarea class="h-full w-full resize-none rounded-md bg-transparent p-3 font-mono text-sm text-[var(--text-color)] placeholder:text-[var(--text-muted-color)] focus:outline-none" id="code-editor" placeholder="Enter your animation code here"></textarea>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+<div class="space-y-2">
+<label class="text-sm font-medium leading-none" for="duration">Duration (seconds)</label>
+<input class="form-input flex h-10 w-full rounded-md border px-3 py-2 text-sm placeholder:text-[var(--text-muted-color)]" id="duration" placeholder="e.g., 2.5" type="number"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium leading-none" for="easing">Easing Function</label>
+<select class="form-input flex h-10 w-full rounded-md border px-3 py-2 text-sm" id="easing">
+<option>linear</option>
+<option>ease-in</option>
+<option>ease-out</option>
+<option>ease-in-out</option>
+</select>
+</div>
+</div>
+</div>
+<div class="flex justify-end">
+<button class="flex h-10 min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-md bg-[var(--primary-color)] px-4 text-sm font-bold text-white transition-opacity hover:opacity-90">
+<span class="material-symbols-outlined">save</span>
+<span class="truncate">Save Animation</span>
+</button>
+</div>
+</div>
+<aside class="flex flex-col gap-6">
+<h3 class="text-xl font-bold">Live Preview</h3>
+<div class="aspect-video w-full rounded-md border border-[var(--border-color)] bg-[var(--secondary-color)]">
+<div class="relative flex h-full w-full items-center justify-center bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAeAF4LrQCCIyy7WEo9JiZ2WAyJc-UXZzRByD_AK6I5zJh0zw1HtrcMQngj9l_CBYp-K7LhXthnEmTBJxxf9iOm8NMVN-mq72-_cmuPOhD1a86UKNiY5GsiirE7MWxlPBTRnkgvCKWelcWTj3Gd1imqsxNgNN-I15zlgl-T9CiojgwxYQ6YKrbzHipk0K02FfW3qa5IVGa7ura2wyZ4jicNHXElRJAEFam0k1IKhBFtuyXr9NAjmjQoqt8F3tU4vmNB8_Qq4ex-kAM");'>
+<button class="flex size-16 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-colors hover:bg-black/70">
+<span class="material-symbols-outlined text-4xl">play_arrow</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-semibold">Controls</h4>
+<div class="flex items-center justify-between">
+<button class="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-[var(--text-muted-color)] transition-colors hover:bg-[var(--secondary-color)] hover:text-white">
+<span class="material-symbols-outlined">replay</span>
+<span>Restart</span>
+</button>
+<div class="flex items-center gap-2">
+<span class="text-sm font-medium">0.0s</span>
+<input class="w-32 accent-[var(--primary-color)]" max="100" min="0" type="range" value="0"/>
+<span class="text-sm font-medium">2.5s</span>
+</div>
+</div>
+</div>
+</aside>
+</main>
+</div>
+
+</body></html>
